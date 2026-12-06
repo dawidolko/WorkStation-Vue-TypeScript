@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
+import NavSupport from "./nav-support.vue";
 
 interface Props {
   color?: "black" | "transparent" | "k-black";
@@ -90,13 +91,16 @@ function hideHamburger(): void {
         </router-link>
       </nav>
 
-      <div class="w-5"></div>
+      <div class="w-5 lg:hidden"></div>
+      <div class="nav-support">
+        <NavSupport />
+      </div>
     </div>
 
     <transition>
       <nav
         aria-label="Mobile"
-        class="absolute flex w-screen flex-row justify-around gap-2 bg-black p-9 text-xs font-semibold tracking-widest"
+        class="absolute z-30 flex w-screen flex-row flex-wrap justify-around gap-2 bg-black p-9 text-xs font-semibold tracking-widest"
         v-if="hamburgerState === 'show'"
         :class="$route.path === '/' ? 'bg-k-black' : 'bg-black'"
         data-test="nav-mobile">
@@ -142,6 +146,7 @@ function hideHamburger(): void {
           data-test="mobile-nav-specs"
           >Specs
         </router-link>
+        <NavSupport menu />
       </nav>
     </transition>
   </header>

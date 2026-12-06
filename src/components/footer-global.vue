@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import facebookIcon from "/icons/facebook.svg";
 import instagramIcon from "/icons/instagram.svg";
+import SupportLinks from "./support-links.vue";
 </script>
 
 <template>
   <footer
-    class="relative mt-20 flex h-full w-screen flex-col items-center bg-black md:mt-32 lg:mt-40">
+    class="footer-clear relative mt-20 flex h-full w-screen flex-col items-center bg-black md:mt-32 lg:mt-40">
     <div
       class="flex w-4/5 flex-row justify-center md:w-11/12 md:max-w-6xl md:justify-start lg:w-4/5">
       <div
@@ -88,6 +89,9 @@ import instagramIcon from "/icons/instagram.svg";
               alt="Instagram" />
           </a>
         </nav>
+      </div>
+      <div class="footer-support">
+        <SupportLinks />
       </div>
       <p
         class="mt-16 text-center text-sm font-semibold tracking-wide text-white opacity-60 md:text-start">
