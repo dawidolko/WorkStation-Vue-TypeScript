@@ -30,7 +30,7 @@ onBeforeMount(() => {
         <router-link
           :to="`/${item.category}/${item.id}/`"
           :aria-label="`${item.name} ${item.model}`"
-          class="overflow-hidden rounded">
+          class="block overflow-hidden rounded">
           <img
             class="object-center filter grayscale transition duration-300 hover:grayscale-0 hover:scale-105"
             :src="item.image"
