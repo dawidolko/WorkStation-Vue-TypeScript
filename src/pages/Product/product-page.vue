@@ -3,7 +3,8 @@ import Navigation from "../../components/navigation-global.vue";
 import Footer from "../../components/footer-global.vue";
 import YmalBoxes from "../../components/ymal-boxes.vue";
 import { getComponent } from "../../data/WorkStation-utils";
-import { computed } from "vue";
+import ImageLightbox from "../../components/image-lightbox.vue";
+import { computed, ref, watch } from "vue";
 
 const props = defineProps<{
   category: string;
@@ -13,6 +14,25 @@ const props = defineProps<{
 let item = computed(() => {
   return getComponent(props.category, props.componentId);
 });
+
+/* The main photo and the detail photos form one gallery in the viewer. */
+const gallery = computed(() => {
+  if (!item.value) return [];
+  return [
+    { src: item.value.image, alt: item.value.name },
+    ...(item.value.detailImages ?? []).map((src, i) => ({
+      src,
+      alt: `${item.value!.name} detail ${i + 1}`,
+    })),
+  ];
+});
+
+const viewing = ref<number | null>(null);
+
+watch(
+  () => props.componentId,
+  () => (viewing.value = null),
+);
 </script>
 
 <template>
@@ -21,12 +41,21 @@ let item = computed(() => {
 
     <div v-if="item" class="mt-16 flex w-4/5 max-w-6xl flex-col md:mt-32">
       <div class="grid gap-8 md:grid-cols-2 mb-16">
-        <div class="overflow-hidden">
+        <button
+          type="button"
+          class="group relative block overflow-hidden cursor-zoom-in"
+          :aria-label="`Open ${item.name} photo full screen`"
+          @click="viewing = 0">
           <img
             :src="item.image"
             :alt="item.name"
-            class="w-full h-full object-contain filter grayscale transition duration-300 hover:grayscale-0 hover:scale-95" />
-        </div>
+            class="w-full h-full object-contain filter grayscale transition duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" />
+          <span
+            aria-hidden="true"
+            class="pointer-events-none absolute bottom-3 right-3 rounded bg-black/70 px-2 py-1 text-xs font-semibold uppercase text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+            Zoom
+          </span>
+        </button>
         <div class="flex flex-col justify-center">
           <div class="mb-4">
             <span
@@ -62,18 +91,28 @@ let item = computed(() => {
         class="mb-16">
         <h3 class="text-2xl font-bold text-k-black mb-6">Detailed photos</h3>
         <div class="grid gap-4 md:grid-cols-3">
-          <div
+          <button
             v-for="(image, index) in item.detailImages"
             :key="index"
-            class="overflow-hidden">
+            type="button"
+            class="group block overflow-hidden cursor-zoom-in"
+            :aria-label="`Open ${item.name} detail ${index + 1} full screen`"
+            @click="viewing = index + 1">
             <img
               :src="image"
               :alt="`${item.name} detail ${index + 1}`"
-              class="w-full h-64 object-contain filter grayscale transition duration-300 hover:grayscale-0 hover:scale-95" />
-          </div>
+              loading="lazy"
+              class="w-full h-64 object-contain filter grayscale transition duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" />
+          </button>
         </div>
       </div>
     </div>
+
+    <ImageLightbox
+      :images="gallery"
+      :index="viewing"
+      @update:index="viewing = $event"
+      @close="viewing = null" />
 
     <YmalBoxes
       :productCategory="props.category"
