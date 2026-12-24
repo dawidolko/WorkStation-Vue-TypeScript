@@ -17,8 +17,8 @@ onBeforeMount(() => {
 </script>
 
 <template>
-  <section class="mt-20 flex w-4/5 max-w-6xl flex-col items-center lg:mt-32">
-    <h2 class="mb-16 font-Manrope text-3xl font-bold uppercase text-black">
+  <section class="mt-10 flex w-4/5 max-w-6xl flex-col items-center lg:mt-14">
+    <h2 class="mb-10 font-Manrope text-3xl font-bold uppercase text-black">
       You may also be interested in
     </h2>
     <div

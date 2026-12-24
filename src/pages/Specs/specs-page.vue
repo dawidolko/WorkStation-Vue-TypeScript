@@ -24,7 +24,7 @@ const getCategoryDisplayNameEnglish = (category: string): string => {
   <Navigation color="black" />
   <section aria-label="Page introduction" class="flex w-full flex-col items-center bg-black lg:rounded-b-lg">
     <div
-      class="my-10 flex w-4/5 max-w-6xl flex-col items-center justify-center lg:my-20">
+      class="my-8 flex w-4/5 max-w-6xl flex-col items-center justify-center lg:my-12">
       <h1
         class="text-4xl font-semibold uppercase tracking-wider text-white antialiased">
         Full Specifications
@@ -33,13 +33,13 @@ const getCategoryDisplayNameEnglish = (category: string): string => {
   </section>
   <main id="main-content" tabindex="-1"
     class="main-container flex h-full w-screen flex-col items-center bg-white">
-    <section class="mt-16 flex w-4/5 max-w-6xl flex-col md:mt-32">
-      <div v-for="category in getAllCategories()" :key="category" class="mb-16">
-        <h2 class="text-3xl font-bold text-k-black mb-8">
+    <section class="mt-10 flex w-4/5 max-w-6xl flex-col md:mt-14">
+      <div v-for="category in getAllCategories()" :key="category" class="mb-12">
+        <h2 class="text-3xl font-bold text-k-black mb-5">
           {{ getCategoryDisplayNameEnglish(category) }}
         </h2>
 
-        <div class="space-y-8">
+        <div class="space-y-5">
           <!--
             The whole card links to the component details.
 

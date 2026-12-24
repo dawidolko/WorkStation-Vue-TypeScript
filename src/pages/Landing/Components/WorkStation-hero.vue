@@ -7,7 +7,7 @@ import setupMainImage from "/products/workspace/mystation-2.webp";
   <section
     class="flex w-full flex-col items-center overflow-hidden rounded-b-md bg-k-black">
     <div
-      class="relative mt-20 flex max-w-6xl flex-col text-center transition-transform duration-200 sm:w-4/5 md:w-11/12 lg:w-4/5 xl:grid xl:grid-cols-2 xl:gap-10 xl:text-start">
+      class="relative mt-10 flex xl:mt-14 xl:pb-14 max-w-6xl flex-col text-center transition-transform duration-200 sm:w-4/5 md:w-11/12 lg:w-4/5 xl:grid xl:grid-cols-2 xl:gap-10 xl:text-start">
       <div
         class="relative z-10 flex flex-col items-center justify-center pb-10 xl:items-start xl:pb-0">
         <p
@@ -21,17 +21,18 @@ import setupMainImage from "/products/workspace/mystation-2.webp";
           Setup
         </h1>
         <p class="mb-10 mt-5 max-w-3xl text-white opacity-90 md:text-lg">
-          Experience the perfect combination of performance and style with our
-          premium gaming equipment and professional workspace solutions.
+          The desk I work and play at: a PC I built myself, a MacBook, three
+          monitors and a wall of LEGO cars. Every part is listed here with its
+          specification.
         </p>
         <ButtonSolid
           to="/components/"
           content="explore setup"
           color="light"
-          add="font-bold mb-10" />
+          add="font-bold mb-10 xl:mb-0" />
       </div>
 
-      <div class="relative w-full pb-10 xl:pb-0">
+      <div class="relative w-full pb-10 xl:pb-0 xl:self-center">
         <div class="mx-auto overflow-hidden">
           <img
             :src="setupMainImage"

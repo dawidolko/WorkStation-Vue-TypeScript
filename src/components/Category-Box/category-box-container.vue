@@ -43,7 +43,7 @@ const categories = [
 </script>
 
 <template>
-  <div class="mt-16 flex h-full w-full flex-col items-center bg-white lg:mt-32">
+  <div class="mt-10 flex h-full w-full flex-col items-center bg-white lg:mt-14">
     <div
       class="grid w-4/5 grid-cols-2 items-center gap-4 md:h-[17rem] md:w-11/12 md:max-w-6xl md:grid-cols-3 md:gap-6 lg:w-4/5 lg:grid-cols-6">
       <CategoryBox

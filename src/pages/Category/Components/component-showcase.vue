@@ -21,7 +21,7 @@ onMounted(() => {
 
 <template>
   <div
-    class="mt-16 flex w-4/5 max-w-6xl flex-col items-center gap-10 md:mt-32 md:grid md:w-11/12 md:grid-cols-2 md:grid-rows-1 md:gap-10 lg:w-4/5 lg:gap-20">
+    class="mt-10 flex w-4/5 max-w-6xl flex-col items-center gap-10 md:mt-14 md:grid md:w-11/12 md:grid-cols-2 md:grid-rows-1 md:gap-10 lg:w-4/5 lg:gap-20">
     <div
       class="flex flex-col items-center md:col-span-1 md:row-start-1 md:block lg:pb-6"
       :class="flip === true ? 'md:col-start-1' : 'md:col-start-2'">
@@ -76,7 +76,7 @@ onMounted(() => {
       :class="flip === true ? 'col-start-2' : 'col-start-1'">
       <img
         loading="lazy"
-        class="relative aspect-square w-full object-contain transition duration-300 grayscale hover:grayscale-0 hover:scale-105"
+        class="relative aspect-[4/3] w-full object-contain transition duration-300 grayscale hover:grayscale-0 hover:scale-105"
         :src="props.item.image"
         :alt="props.item.name" />
     </div>

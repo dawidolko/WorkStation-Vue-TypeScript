@@ -21,7 +21,7 @@ const categoryName = computed(() => getCategoryDisplayName(props.category));
   <Navigation color="black" />
   <section aria-label="Page introduction" class="flex w-full flex-col items-center bg-black lg:rounded-b-lg">
     <div
-      class="my-10 flex w-4/5 max-w-6xl flex-col items-center justify-center lg:my-20">
+      class="my-8 flex w-4/5 max-w-6xl flex-col items-center justify-center lg:my-12">
       <h1
         class="text-4xl font-semibold uppercase tracking-wider text-white antialiased">
         {{ categoryName }}

@@ -1,38 +1,49 @@
 <script setup lang="ts">
+import { ref } from "vue";
+import ImageLightbox from "../../../components/image-lightbox.vue";
 import workspaceImage from "/products/peripherals/bolid3.webp";
+
+const alt = "LEGO racing car on the shelf next to the desk";
+const viewing = ref<number | null>(null);
 </script>
 
 <template>
   <section
-    class="mt-20 flex h-full flex-col items-center justify-center md:mt-32 lg:mt-40 bg-k-light-grey py-20">
+    class="flex flex-col items-center justify-center bg-k-light-grey py-12 md:py-16">
     <div
-      class="flex h-full w-4/5 max-w-6xl flex-col items-center gap-10 md:h-[38rem] md:w-11/12 md:flex-row md:items-start md:justify-between md:gap-32 lg:h-[40rem] lg:w-4/5">
+      class="flex w-4/5 max-w-6xl flex-col items-center gap-10 md:w-11/12 md:flex-row md:justify-between md:gap-16 lg:w-4/5">
       <div
-        class="flex h-full flex-col items-center justify-center text-center md:w-4/5 md:items-start md:text-start">
+        class="flex h-full flex-col items-center justify-center text-center md:w-1/2 md:items-start md:text-start">
         <h3 class="text-4xl font-semibold uppercase text-k-black md:text-5xl">
-          Creating the perfect <br class="hidden xl:inline" />
-          <span class="text-k-main-dark">workspace</span>
+          What stands on my <br class="hidden xl:inline" />
+          <span class="text-k-main-dark">desk</span>
         </h3>
-        <p class="mt-10 tracking-wide text-black opacity-70 md:mt-6">
-          Located at the heart of Berlin City, WorkplayHub is the premier
-          destination for high-end gaming setups, premium keyboards, custom
-          keycaps, and professional workspace accessories. We have a large
-          showroom and luxury demonstration rooms available for you to browse
-          and experience our complete range of products. <br />
+        <p class="mt-6 tracking-wide text-black opacity-70 md:mt-6">
+          The tower stands in a Phanteks NV7 case with nine fans and a water
+          loop. Next to it are two 25 inch monitors for code and a faster one
+          for games, a HyperX microphone and EDIFIER speakers. <br />
           <br />
-          Stop by our store to meet some of the fantastic people who make
-          WorkplayHub the best place to build your ultimate gaming and work
-          setup.
+          The shelf holds what I build away from the screen: LEGO racing cars,
+          the bolid from the photo among them. Open any photo to see it in full
+          size.
         </p>
       </div>
-      <div
-        class="order-first aspect-square h-full w-full overflow-hidden rounded-md md:order-last md:aspect-auto">
+      <button
+        type="button"
+        class="group order-first aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-md md:order-last md:w-1/2"
+        aria-label="Open the photo full screen"
+        @click="viewing = 0">
         <img
           loading="lazy"
-          class="h-full w-full object-contain grayscale hover:grayscale-0 transition-all duration-500 transform hover:scale-105"
+          class="h-full w-full object-cover object-bottom grayscale transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0 group-focus-visible:grayscale-0"
           :src="workspaceImage"
-          alt="Professional workspace setup with premium peripherals" />
-      </div>
+          :alt="alt" />
+      </button>
     </div>
+    <ImageLightbox
+      :images="[{ src: workspaceImage, alt }]"
+      :index="viewing"
+      @update:index="viewing = $event"
+      @close="viewing = null" />
   </section>
 </template>

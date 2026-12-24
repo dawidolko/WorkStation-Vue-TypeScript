@@ -10,18 +10,18 @@ const totalCategories = getAllCategories().length;
 
 <template>
   <section
-    class="mt-20 flex h-full flex-col items-center justify-center md:mt-32 lg:mt-40 bg-white py-20">
+    class="flex flex-col items-center justify-center bg-white py-12 md:py-16">
     <div
-      class="flex h-full w-4/5 max-w-6xl flex-col items-center gap-10 md:h-[20rem] md:w-11/12 md:flex-row md:items-center md:justify-between md:gap-32 lg:h-[20rem] lg:w-4/5">
+      class="flex w-4/5 max-w-6xl flex-col items-center gap-10 md:w-11/12 md:flex-row md:items-center md:justify-between md:gap-20 lg:w-4/5">
       <div
         class="flex h-full flex-col items-center justify-center text-center md:w-1/2 md:items-start md:text-start">
         <h3 class="text-4xl font-semibold uppercase text-k-black md:text-5xl">
           My <br class="hidden xl:inline" />
           <span class="text-k-main-dark">WorkStation</span> in numbers
         </h3>
-        <p class="mt-10 tracking-wide text-black opacity-70 md:mt-6">
+        <p class="mt-6 tracking-wide text-black opacity-70 md:mt-6">
           Discover my work and gaming station. From a powerful gaming PC with RX
-          9070xt, through MacBook Pro M3, to a professional audio setup with the
+          9070 XT, through MacBook Pro M3, to a professional audio setup with the
           HyperX QuadCast S microphone.
           <br />
           <br />

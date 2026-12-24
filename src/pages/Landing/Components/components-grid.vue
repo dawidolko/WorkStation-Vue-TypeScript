@@ -8,12 +8,12 @@ import peripheralsImage from "/products/workspace/mystation-1.webp";
 
 <template>
   <section
-    class="mt-20 flex h-full w-full flex-col items-center md:-mb-10 md:h-[70rem] bg-k-light-grey py-20">
+    class="flex w-full flex-col items-center bg-k-light-grey py-12 md:py-16">
     <div
-      class="md:grid-rows-7 flex h-full w-4/5 max-w-6xl flex-col items-center gap-4 md:grid md:w-11/12 md:grid-cols-6 md:gap-8 lg:w-4/5">
+      class="flex w-4/5 max-w-6xl flex-col items-center gap-4 md:grid md:w-11/12 md:grid-cols-6 md:gap-6 lg:w-4/5">
       <div
         id="pcBox"
-        class="flex flex-col items-center overflow-hidden rounded-md bg-k-main text-black md:col-span-full md:row-span-3 md:h-[31rem]">
+        class="flex flex-col items-center overflow-hidden rounded-md bg-k-main text-black md:col-span-full md:h-[27rem]">
         <div
           class="group order-1 flex h-full w-full flex-col items-center justify-center md:order-none md:grid md:grid-cols-7">
           <router-link
@@ -49,14 +49,14 @@ import peripheralsImage from "/products/workspace/mystation-1.webp";
         </div>
       </div>
       <div
-        class="order-3 flex w-full flex-col items-center justify-center gap-6 rounded-md bg-k-grey p-6 text-black md:order-none md:col-span-2 md:row-span-2 md:h-full md:items-start md:bg-white md:px-6">
+        class="order-3 flex w-full flex-col items-center justify-center gap-6 rounded-md bg-k-grey p-6 text-black md:order-none md:col-span-2 md:h-72 md:items-start md:bg-white md:px-6">
         <h2 class="text-3xl font-semibold uppercase">Monitors</h2>
         <ButtonEmpty to="/monitors/" content="view setup" />
       </div>
       <router-link
         to="/monitors/"
         aria-label="Monitors — view the setup"
-        class="order-2 flex h-64 flex-col items-center justify-center overflow-hidden rounded-md bg-k-grey text-black md:order-none md:col-span-4 md:row-span-2 md:block md:h-full">
+        class="order-2 flex h-64 flex-col items-center justify-center overflow-hidden rounded-md bg-k-grey text-black md:order-none md:col-span-4 md:block md:h-72">
         <img
           class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500 transform hover:scale-105"
           :src="monitorsImage"
@@ -64,7 +64,7 @@ import peripheralsImage from "/products/workspace/mystation-1.webp";
           loading="lazy" />
       </router-link>
       <div
-        class="order-4 col-span-3 row-span-2 overflow-hidden rounded-md bg-k-grey text-black md:order-none md:h-full">
+        class="order-4 col-span-3 overflow-hidden rounded-md bg-k-grey text-black md:order-none md:h-72">
         <img
           class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500 transform hover:scale-105"
           :src="peripheralsImage"
@@ -72,7 +72,7 @@ import peripheralsImage from "/products/workspace/mystation-1.webp";
           loading="lazy" />
       </div>
       <div
-        class="order-5 col-span-3 row-span-2 flex w-full flex-col items-center justify-center gap-6 rounded-md bg-k-grey p-6 text-black md:order-none md:h-full md:items-start md:px-16">
+        class="order-5 col-span-3 flex w-full flex-col items-center justify-center gap-6 rounded-md bg-k-grey p-6 text-black md:order-none md:h-72 md:items-start md:px-16">
         <h2 class="text-3xl font-semibold uppercase">Peripherals</h2>
         <ButtonEmpty to="/peripherals/" content="see all" />
       </div>

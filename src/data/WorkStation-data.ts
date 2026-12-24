@@ -6,11 +6,11 @@ export const WorkStationData: WorkStationDataType = {
       id: 1,
       category: "pc",
       name: "Gaming PC",
-      model: "Ryzen 7 5800X + RX 9070xt",
+      model: "Ryzen 7 5800X + RX 9070 XT",
       specs: [
         "Case: Phanteks NV7",
         "CPU: AMD Ryzen 7 5800X",
-        "GPU: NVIDIA RX 9070xt",
+        "GPU: AMD Radeon RX 9070 XT",
         "RAM: 64GB DDR4 3200MHz Corsair",
         "Storage: Lexar 890 Pro M.2 NVMe",
         "Storage: SSD 512GB",
@@ -20,7 +20,7 @@ export const WorkStationData: WorkStationDataType = {
         "PSU: SilentiumPC 700W",
       ],
       description:
-        "My main computer for work and gaming. Powerful machine with Ryzen 7 5800X and RX 9070xt.",
+        "My main computer for work and gaming. Powerful machine with Ryzen 7 5800X and RX 9070 XT.",
       image: "/products/pc/computer-5.webp",
       detailImages: [
         "/products/pc/pc-inside.webp",

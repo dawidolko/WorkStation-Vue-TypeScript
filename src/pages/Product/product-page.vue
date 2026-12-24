@@ -39,8 +39,8 @@ watch(
   <main id="main-content" tabindex="-1" class="flex h-full w-screen flex-col items-center bg-white">
     <Navigation color="black" />
 
-    <div v-if="item" class="mt-16 flex w-4/5 max-w-6xl flex-col md:mt-32">
-      <div class="grid gap-8 md:grid-cols-2 mb-16">
+    <div v-if="item" class="mt-8 flex w-4/5 max-w-6xl flex-col md:mt-12">
+      <div class="grid gap-8 md:grid-cols-2 mb-10">
         <button
           type="button"
           class="group relative block overflow-hidden cursor-zoom-in"
@@ -88,7 +88,7 @@ watch(
 
       <div
         v-if="item.detailImages && item.detailImages.length > 0"
-        class="mb-16">
+        class="mb-4">
         <h3 class="text-2xl font-bold text-k-black mb-6">Detailed photos</h3>
         <div class="grid gap-4 md:grid-cols-3">
           <button

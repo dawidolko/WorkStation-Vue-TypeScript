@@ -6,7 +6,7 @@ const props = defineProps<{
 }>();
 
 const categoryDescriptions: { [key: string]: string } = {
-  pc: "My main computer is a powerful machine for gaming and work. Ryzen 7 5800X combined with RX 9070xt and 64GB RAM ensures smooth performance in every task.",
+  pc: "My main computer is a powerful machine for gaming and work. Ryzen 7 5800X combined with RX 9070 XT and 64GB RAM ensures smooth performance in every task.",
   laptop:
     "MacBook Pro M3 is my choice for mobile work. Apple M3 chip and 18GB RAM guarantee performance in professional applications.",
   monitors:
@@ -25,9 +25,9 @@ const description = categoryDescriptions[props.category] || "";
 
 <template>
   <section
-    class="mt-20 flex h-full flex-col items-center justify-center md:mt-32 lg:mt-40 bg-k-light-grey py-20">
+    class="mt-12 flex w-full flex-col items-center justify-center bg-k-light-grey py-12 md:mt-16 md:py-16">
     <div
-      class="flex h-full w-4/5 max-w-6xl flex-col items-center gap-12 md:w-11/12 lg:w-4/5">
+      class="flex h-full w-4/5 max-w-6xl flex-col items-center gap-8 md:w-11/12 lg:w-4/5">
       <div class="flex h-full flex-col items-center justify-center text-center">
         <h3
           class="text-4xl font-bold uppercase text-k-black md:text-5xl lg:text-6xl">
@@ -35,22 +35,22 @@ const description = categoryDescriptions[props.category] || "";
           <span class="text-k-main-dark drop-shadow-sm">{{ categoryName }}</span>
         </h3>
         <p
-          class="mt-8 max-w-4xl text-lg leading-relaxed text-k-black opacity-80 md:mt-10 md:text-xl">
+          class="mt-5 max-w-3xl text-lg leading-relaxed text-k-black opacity-80 md:text-xl">
           {{ description }}
         </p>
       </div>
 
       <div
-        class="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6 mt-12 w-full max-w-4xl">
+        class="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6 w-full max-w-4xl">
         <router-link
           to="/pc/"
-          class="group relative rounded-xl bg-white border-2 border-k-grey p-3 md:p-4 lg:p-6 text-center transition-all duration-300 hover:border-k-main hover:shadow-xl hover:-translate-y-1 cursor-pointer"
+          class="group relative rounded-xl bg-white border-2 border-k-grey p-3 md:p-4 lg:px-2 lg:py-5 text-center transition-all duration-300 hover:border-k-main hover:shadow-xl hover:-translate-y-1 cursor-pointer"
           :class="{
             'bg-k-main border-k-main shadow-lg': category === 'pc',
             'hover:bg-k-main': category !== 'pc',
           }">
           <span
-            class="font-bold text-k-black text-sm md:text-base lg:text-lg group-hover:text-k-black transition-colors duration-300"
+            class="font-bold text-k-black text-sm md:text-base group-hover:text-k-black transition-colors duration-300"
             :class="{ 'text-k-black': category === 'pc' }">
             PC
           </span>
@@ -61,13 +61,13 @@ const description = categoryDescriptions[props.category] || "";
 
         <router-link
           to="/laptop/"
-          class="group relative rounded-xl bg-white border-2 border-k-grey p-3 md:p-4 lg:p-6 text-center transition-all duration-300 hover:border-k-main hover:shadow-xl hover:-translate-y-1 cursor-pointer"
+          class="group relative rounded-xl bg-white border-2 border-k-grey p-3 md:p-4 lg:px-2 lg:py-5 text-center transition-all duration-300 hover:border-k-main hover:shadow-xl hover:-translate-y-1 cursor-pointer"
           :class="{
             'bg-k-main border-k-main shadow-lg': category === 'laptop',
             'hover:bg-k-main': category !== 'laptop',
           }">
           <span
-            class="font-bold text-k-black text-sm md:text-base lg:text-lg group-hover:text-k-black transition-colors duration-300"
+            class="font-bold text-k-black text-sm md:text-base group-hover:text-k-black transition-colors duration-300"
             :class="{ 'text-k-black': category === 'laptop' }">
             Laptop
           </span>
@@ -78,15 +78,15 @@ const description = categoryDescriptions[props.category] || "";
 
         <router-link
           to="/monitors/"
-          class="group relative rounded-xl bg-white border-2 border-k-grey p-3 md:p-4 lg:p-6 text-center transition-all duration-300 hover:border-k-main hover:shadow-xl hover:-translate-y-1 cursor-pointer"
+          class="group relative rounded-xl bg-white border-2 border-k-grey p-3 md:p-4 lg:px-2 lg:py-5 text-center transition-all duration-300 hover:border-k-main hover:shadow-xl hover:-translate-y-1 cursor-pointer"
           :class="{
             'bg-k-main border-k-main shadow-lg': category === 'monitors',
             'hover:bg-k-main': category !== 'monitors',
           }">
           <span
-            class="font-bold text-k-black text-sm md:text-base lg:text-lg group-hover:text-k-black transition-colors duration-300"
+            class="font-bold text-k-black text-sm md:text-base group-hover:text-k-black transition-colors duration-300"
             :class="{ 'text-k-black': category === 'monitors' }">
-            Monitor
+            Monitors
           </span>
           <div
             v-if="category === 'monitors'"
@@ -95,15 +95,15 @@ const description = categoryDescriptions[props.category] || "";
 
         <router-link
           to="/peripherals/"
-          class="group relative rounded-xl bg-white border-2 border-k-grey p-3 md:p-4 lg:p-6 text-center transition-all duration-300 hover:border-k-main hover:shadow-xl hover:-translate-y-1 cursor-pointer"
+          class="group relative rounded-xl bg-white border-2 border-k-grey p-3 md:p-4 lg:px-2 lg:py-5 text-center transition-all duration-300 hover:border-k-main hover:shadow-xl hover:-translate-y-1 cursor-pointer"
           :class="{
             'bg-k-main border-k-main shadow-lg': category === 'peripherals',
             'hover:bg-k-main': category !== 'peripherals',
           }">
           <span
-            class="font-bold text-k-black text-sm md:text-base lg:text-lg group-hover:text-k-black transition-colors duration-300"
+            class="font-bold text-k-black text-sm md:text-base group-hover:text-k-black transition-colors duration-300"
             :class="{ 'text-k-black': category === 'peripherals' }">
-            Perip
+            Peripherals
           </span>
           <div
             v-if="category === 'peripherals'"
@@ -112,13 +112,13 @@ const description = categoryDescriptions[props.category] || "";
 
         <router-link
           to="/audio/"
-          class="group relative rounded-xl bg-white border-2 border-k-grey p-3 md:p-4 lg:p-6 text-center transition-all duration-300 hover:border-k-main hover:shadow-xl hover:-translate-y-1 cursor-pointer"
+          class="group relative rounded-xl bg-white border-2 border-k-grey p-3 md:p-4 lg:px-2 lg:py-5 text-center transition-all duration-300 hover:border-k-main hover:shadow-xl hover:-translate-y-1 cursor-pointer"
           :class="{
             'bg-k-main border-k-main shadow-lg': category === 'audio',
             'hover:bg-k-main': category !== 'audio',
           }">
           <span
-            class="font-bold text-k-black text-sm md:text-base lg:text-lg group-hover:text-k-black transition-colors duration-300"
+            class="font-bold text-k-black text-sm md:text-base group-hover:text-k-black transition-colors duration-300"
             :class="{ 'text-k-black': category === 'audio' }">
             Audio
           </span>
@@ -129,15 +129,15 @@ const description = categoryDescriptions[props.category] || "";
 
         <router-link
           to="/workspace/"
-          class="group relative rounded-xl bg-white border-2 border-k-grey p-3 md:p-4 lg:p-6 text-center transition-all duration-300 hover:border-k-main hover:shadow-xl hover:-translate-y-1 cursor-pointer"
+          class="group relative rounded-xl bg-white border-2 border-k-grey p-3 md:p-4 lg:px-2 lg:py-5 text-center transition-all duration-300 hover:border-k-main hover:shadow-xl hover:-translate-y-1 cursor-pointer"
           :class="{
             'bg-k-main border-k-main shadow-lg': category === 'workspace',
             'hover:bg-k-main': category !== 'workspace',
           }">
           <span
-            class="font-bold text-k-black text-sm md:text-base lg:text-lg group-hover:text-k-black transition-colors duration-300"
+            class="font-bold text-k-black text-sm md:text-base group-hover:text-k-black transition-colors duration-300"
             :class="{ 'text-k-black': category === 'workspace' }">
-            Space
+            Workspace
           </span>
           <div
             v-if="category === 'workspace'"

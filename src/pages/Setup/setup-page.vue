@@ -1,17 +1,27 @@
 <script setup lang="ts">
+import { ref } from "vue";
+import ImageLightbox from "../../components/image-lightbox.vue";
 import Navigation from "../../components/navigation-global.vue";
 import Footer from "../../components/footer-global.vue";
 import setupMainImage from "/products/workspace/mystation-3.webp";
 import setupSideImage from "/products/workspace/mystation-1.webp";
 import setupTopImage from "/products/workspace/mystation-2.webp";
 import setupCloseImage from "/products/workspace/mystation-3.webp";
+
+const photos = [
+  { src: setupMainImage, alt: "Main setup view" },
+  { src: setupSideImage, alt: "Side view" },
+  { src: setupTopImage, alt: "Top view" },
+  { src: setupCloseImage, alt: "Close up" },
+];
+const viewing = ref<number | null>(null);
 </script>
 
 <template>
   <Navigation color="black" />
   <section aria-label="Page introduction" class="flex w-full flex-col items-center bg-black lg:rounded-b-lg">
     <div
-      class="my-10 flex w-4/5 max-w-6xl flex-col items-center justify-center lg:my-20">
+      class="my-8 flex w-4/5 max-w-6xl flex-col items-center justify-center lg:my-12">
       <h1
         class="text-4xl font-semibold uppercase tracking-wider text-white antialiased">
         Setup Overview
@@ -21,7 +31,7 @@ import setupCloseImage from "/products/workspace/mystation-3.webp";
   <main id="main-content" tabindex="-1"
     class="main-container flex h-full w-screen flex-col items-center bg-white">
     <section
-      class="mt-16 flex w-full flex-col items-center md:mt-32 bg-white py-10">
+      class="flex w-full flex-col items-center bg-white py-12">
       <div class="w-4/5 max-w-6xl">
         <div class="grid gap-8 md:grid-cols-2">
         <div>
@@ -33,34 +43,38 @@ import setupCloseImage from "/products/workspace/mystation-3.webp";
             long work and gaming sessions.
           </p>
           <p class="text-black opacity-70">
-            The setup consists of a powerful PC with Ryzen 7 5800X and RTX
-            9070xt, MacBook Pro M3 for mobile work, three monitors for maximum
+            The setup consists of a powerful PC with Ryzen 7 5800X and RX
+            9070 XT, MacBook Pro M3 for mobile work, three monitors for maximum
             productivity, and professional audio equipment from EDIFIER and
             HyperX.
           </p>
         </div>
-        <div class="overflow-hidden cursor-pointer">
+        <div class="overflow-hidden">
+          <button type="button" class="block h-full w-full cursor-zoom-in overflow-hidden" aria-label="Open the photo full screen: main setup view" @click="viewing = 0">
           <img
             :src="setupMainImage"
             alt="Main setup view"
-            class="w-full h-full object-contain grayscale hover:grayscale-0 transition-all duration-500 transform hover:scale-105 shadow-lg" />
+            class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500 transform hover:scale-105 shadow-lg" />
+          </button>
         </div>
       </div>
       </div>
     </section>
 
     <section
-      class="mt-16 flex w-full flex-col items-center md:mt-32 bg-k-light-grey py-10">
+      class="flex w-full flex-col items-center bg-k-light-grey py-12">
       <div class="w-4/5 max-w-6xl">
       <h2 class="text-3xl font-bold text-k-black mb-8 text-center">
         Different Perspectives
       </h2>
       <div class="grid gap-8 md:grid-cols-3">
-        <div class="overflow-hidden cursor-pointer group">
+        <div class="overflow-hidden group">
+          <button type="button" class="block w-full cursor-zoom-in overflow-hidden" aria-label="Open the photo full screen: side view" @click="viewing = 1">
           <img
             :src="setupSideImage"
             alt="Side view"
             class="w-full h-64 object-cover grayscale hover:grayscale-0 transition-all duration-500 transform hover:scale-105 shadow-lg hover:shadow-xl" />
+          </button>
           <div
             class="p-4 bg-k-grey group-hover:bg-k-main transition-colors duration-300">
             <h3 class="font-semibold text-k-black">Side View</h3>
@@ -69,11 +83,13 @@ import setupCloseImage from "/products/workspace/mystation-3.webp";
             </p>
           </div>
         </div>
-        <div class="overflow-hidden cursor-pointer group">
+        <div class="overflow-hidden group">
+          <button type="button" class="block w-full cursor-zoom-in overflow-hidden" aria-label="Open the photo full screen: top view" @click="viewing = 2">
           <img
             :src="setupTopImage"
             alt="Top view"
             class="w-full h-64 object-cover grayscale hover:grayscale-0 transition-all duration-500 transform hover:scale-105 shadow-lg hover:shadow-xl" />
+          </button>
           <div
             class="p-4 bg-k-grey group-hover:bg-k-main transition-colors duration-300">
             <h3 class="font-semibold text-k-black">Top View</h3>
@@ -82,11 +98,13 @@ import setupCloseImage from "/products/workspace/mystation-3.webp";
             </p>
           </div>
         </div>
-        <div class="overflow-hidden cursor-pointer group">
+        <div class="overflow-hidden group">
+          <button type="button" class="block w-full cursor-zoom-in overflow-hidden" aria-label="Open the photo full screen: close up" @click="viewing = 3">
           <img
             :src="setupCloseImage"
             alt="Close up"
             class="w-full h-64 object-cover grayscale hover:grayscale-0 transition-all duration-500 transform hover:scale-105 shadow-lg hover:shadow-xl" />
+          </button>
           <div
             class="p-4 bg-k-grey group-hover:bg-k-main transition-colors duration-300">
             <h3 class="font-semibold text-k-black">Details</h3>
@@ -100,7 +118,7 @@ import setupCloseImage from "/products/workspace/mystation-3.webp";
     </section>
 
     <section
-      class="mt-16 flex w-full flex-col items-center md:mt-32 mb-16 bg-white py-10">
+      class="flex w-full flex-col items-center bg-white py-12">
       <div class="w-4/5 max-w-6xl">
       <h2 class="text-3xl font-bold text-k-black mb-8 text-center">
         Key Components
@@ -114,7 +132,7 @@ import setupCloseImage from "/products/workspace/mystation-3.webp";
           </h3>
           <p
             class="text-k-black opacity-70 transition-transform duration-300 group-hover:scale-[1.02]">
-            Heart of the setup - Ryzen 7 5800X, RX 9070xt, 64GB RAM in Phanteks
+            Heart of the setup - Ryzen 7 5800X, RX 9070 XT, 64GB RAM in Phanteks
             NV7 case
           </p>
         </div>
@@ -155,6 +173,11 @@ import setupCloseImage from "/products/workspace/mystation-3.webp";
       </div>
     </section>
 
+    <ImageLightbox
+      :images="photos"
+      :index="viewing"
+      @update:index="viewing = $event"
+      @close="viewing = null" />
     <Footer />
   </main>
 </template>

@@ -6,7 +6,7 @@ import SupportLinks from "./support-links.vue";
 
 <template>
   <footer
-    class="footer-clear relative mt-20 flex h-full w-screen flex-col items-center bg-black md:mt-32 lg:mt-40">
+    class="footer-clear relative mt-12 flex h-full w-screen flex-col items-center bg-black md:mt-16">
     <div
       class="flex w-4/5 flex-row justify-center md:w-11/12 md:max-w-6xl md:justify-start lg:w-4/5">
       <div
@@ -60,7 +60,7 @@ import SupportLinks from "./support-links.vue";
           class="mb-10 text-center tracking-wide opacity-70 md:mb-0 md:w-2/3 md:text-left">
           Welcome to my workstation and gaming presentation! This is a
           comprehensive overview of my gaming/productivity setup with the
-          highest quality components. From a powerful PC with RX 9070xt to a
+          highest quality components. From a powerful PC with RX 9070 XT to a
           professional audio setup - every detail has been carefully selected.
         </p>
         <nav class="flex flex-row gap-4 md:self-end" aria-label="Social media">
@@ -94,7 +94,7 @@ import SupportLinks from "./support-links.vue";
         <SupportLinks />
       </div>
       <p
-        class="mt-16 text-center text-sm font-semibold tracking-wide text-white opacity-60 md:text-start">
+        class="mt-10 text-center text-sm font-semibold tracking-wide text-white opacity-60 md:text-start">
         Copyright 2025. My WorkStation Showcase.
       </p>
     </div>
