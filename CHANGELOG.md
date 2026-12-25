@@ -4,6 +4,9 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 
 ## Unreleased
 
+### Changed
+- The home page and the page of the computer are titled by what people look for: a desk setup with every part listed, and a workstation build.
+
 ## 5.1 (2026-12-07)
 
 WorkStation gets a full-screen photo viewer, prerendered routes and an installable app with support links.

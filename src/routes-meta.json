@@ -1,8 +1,8 @@
 [
   {
     "path": "/",
-    "title": "WorkStation | Gaming and Work Setup Showcase",
-    "description": "Interactive showcase of a gaming and productivity workstation with detailed hardware specifications. Built with Vue 3 and TypeScript."
+    "title": "Gaming and Work Desk Setup, Every Part Listed | WorkStation",
+    "description": "A real desk for gaming and work, part by part: the PC build, three monitors, peripherals, audio and the desk itself, with photos and full specifications."
   },
   {
     "path": "/setup/",
@@ -21,8 +21,8 @@
   },
   {
     "path": "/pc/",
-    "title": "Gaming PC Components | WorkStation",
-    "description": "The desktop at the heart of the setup: a Ryzen 7 5800X gaming and work computer with its full list of parts and photos."
+    "title": "Workstation Build: Ryzen 7 5800X + RX 9070 XT Parts",
+    "description": "A real workstation build for work and gaming, with photos: Ryzen 7 5800X, RX 9070 XT, 64GB DDR4 in a Phanteks NV7, and the full list of parts."
   },
   {
     "path": "/laptop/",
