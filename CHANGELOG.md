@@ -6,6 +6,7 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 
 ### Changed
 - The home page and the page of the computer are titled by what people look for: a desk setup with every part listed, and a workstation build.
+- Shared links have a new picture: the page itself above a band with the logo, the name and the address.
 
 ## 5.1 (2026-12-07)
 

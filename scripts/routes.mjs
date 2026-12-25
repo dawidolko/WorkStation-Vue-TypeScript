@@ -13,7 +13,7 @@ export const site = {
   name: "WorkStation",
   locale: "en_US",
   image: "/og-image.jpg",
-  imageAlt: "WorkStation gaming and work setup",
+  imageAlt: "The home page of WorkStation with the headline Ultimate gaming setup beside a black and white photograph of the desk",
   outDir: "dist",
   rootId: "app",
 };
